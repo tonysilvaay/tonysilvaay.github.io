@@ -19,50 +19,33 @@
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; font-family: 'Open Sans', Arial, sans-serif; }
   main { width: 100%; max-width: 520px; padding: 48px 24px; }
   .bar { width: 56px; height: 6px; background: #EF6528; margin-bottom: 22px; }
-  h1 { margin: 0 0 10px; font-family: Arvo, Rockwell, Georgia, serif; font-size: 40px; line-height: 1.1; }
-  .sub { margin: 0 0 32px; font-size: 18px; line-height: 1.5; color: #3A4458; }
+  h1 { margin: 0 0 28px; font-family: Arvo, Rockwell, Georgia, serif; font-size: 40px; line-height: 1.1; }
   .primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; background: #000000; color: #FFFFFF; border: 2px solid #000000; font-size: 18px; font-weight: 700; text-decoration: none; }
   .primary:hover, .primary:focus-visible { background: #55489D; border-color: #55489D; }
-  .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .alt { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid #000000; color: #000000; background: #FFFFFF; font: 600 15px 'Open Sans', Arial, sans-serif; text-decoration: none; cursor: pointer; }
-  .alt:hover, .alt:focus-visible { background: #EFEFEC; }
-  .copy { grid-column: 1 / -1; }
-  .addr { margin-top: 26px; font-size: 15px; color: #3A4458; }
-  .addr strong { color: #000000; font-weight: 600; }
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #C8C9C4; font-size: 14px; color: #3A4458; }
+  .sig { margin-top: 40px; padding-top: 18px; border-top: 1px solid #C8C9C4; font-size: 14px; line-height: 1.6; color: #3A4458; }
+  .sig .name { font-size: 16px; font-weight: 700; color: #000000; }
+  .sig a { color: #3A4458; text-decoration: none; }
+  .sig a:hover, .sig a:focus-visible { color: #000000; text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
   <div class="bar" aria-hidden="true"></div>
-  <h1>Open to coffee anytime.</h1>
-  <p class="sub" id="status">Opening your email now. If nothing happens, tap the button below.</p>
+  <h1>Send me a note!</h1>
 
   <a class="primary" href="mailto:antonio.silva@avisonyoung.com?subject=Coffee%3F">Email Tony</a>
 
-  <div class="alts">
-    <a class="alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=antonio.silva@avisonyoung.com&amp;su=Coffee%3F" target="_blank" rel="noopener">Open in Gmail</a>
-    <a class="alt" href="https://outlook.office.com/mail/deeplink/compose?to=antonio.silva@avisonyoung.com&amp;subject=Coffee%3F" target="_blank" rel="noopener">Open in Outlook</a>
-    <button class="alt copy" type="button" id="copy">Copy email address</button>
+  <div class="sig">
+    <div class="name">Antonio Silva</div>
+    <div>Associate | Tenant Representation</div>
+    <div>Mobile <a href="tel:+19084776707">+1 908-477-6707</a></div>
+    <div><a href="mailto:antonio.silva@avisonyoung.com?subject=Coffee%3F">antonio.silva@avisonyoung.com</a> &nbsp;|&nbsp; <a href="https://www.avisonyoung.com" target="_blank" rel="noopener">avisonyoung.com</a></div>
+    <div>530 Fifth Avenue, 4th Floor, New York, NY 10036</div>
   </div>
-
-  <p class="addr">Or write to <strong>antonio.silva@avisonyoung.com</strong></p>
-
-  <footer><strong style="color:#000000;font-weight:600">Tony Silva</strong><br>Office Leasing and Advisory Services<br>Avison Young</footer>
 </main>
 <script>
   (function () {
     try { setTimeout(function () { window.location.href = "mailto:antonio.silva@avisonyoung.com?subject=Coffee%3F"; }, 400); } catch (e) {}
-    var btn = document.getElementById('copy');
-    var addr = 'antonio.silva@avisonyoung.com';
-    btn.addEventListener('click', function () {
-      function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email address'; }, 2000); }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(addr).then(done, function () { btn.textContent = addr; });
-        } else { btn.textContent = addr; }
-      } catch (e) { btn.textContent = addr; }
-    });
   })();
 </script>
 </body>
