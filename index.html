@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee with Tony Silva</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="Open to coffee anytime. Tap to send me an email.">
+<meta property="og:title" content="Open to coffee anytime.">
+<meta property="og:description" content="Tap here to send me an email. Tony Silva, Office Leasing and Advisory Services, Avison Young.">
+<meta property="og:image" content="https://tonysilva.antonio-silva-9ff.workers.dev/og.png">
+<meta property="og:url" content="https://tonysilva.antonio-silva-9ff.workers.dev/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; font-family: 'Open Sans', Arial, sans-serif; }
+  main { width: 100%; max-width: 520px; padding: 48px 24px; }
+  .bar { width: 56px; height: 6px; background: #EF6528; margin-bottom: 22px; }
+  h1 { margin: 0 0 10px; font-family: Arvo, Rockwell, Georgia, serif; font-size: 40px; line-height: 1.1; }
+  .sub { margin: 0 0 32px; font-size: 18px; line-height: 1.5; color: #3A4458; }
+  .primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; background: #000000; color: #FFFFFF; border: 2px solid #000000; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .primary:hover, .primary:focus-visible { background: #55489D; border-color: #55489D; }
+  .alts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .alt { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 2px solid #000000; color: #000000; background: #FFFFFF; font: 600 15px 'Open Sans', Arial, sans-serif; text-decoration: none; cursor: pointer; }
+  .alt:hover, .alt:focus-visible { background: #EFEFEC; }
+  .copy { grid-column: 1 / -1; }
+  .addr { margin-top: 26px; font-size: 15px; color: #3A4458; }
+  .addr strong { color: #000000; font-weight: 600; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid #C8C9C4; font-size: 14px; color: #3A4458; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar" aria-hidden="true"></div>
+  <h1>Open to coffee anytime.</h1>
+  <p class="sub" id="status">Opening your email now. If nothing happens, tap the button below.</p>
+
+  <a class="primary" href="mailto:antonio.silva@avisonyoung.com?subject=Coffee%3F">Email Tony</a>
+
+  <div class="alts">
+    <a class="alt" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=antonio.silva@avisonyoung.com&amp;su=Coffee%3F" target="_blank" rel="noopener">Open in Gmail</a>
+    <a class="alt" href="https://outlook.office.com/mail/deeplink/compose?to=antonio.silva@avisonyoung.com&amp;subject=Coffee%3F" target="_blank" rel="noopener">Open in Outlook</a>
+    <button class="alt copy" type="button" id="copy">Copy email address</button>
+  </div>
+
+  <p class="addr">Or write to <strong>antonio.silva@avisonyoung.com</strong></p>
+
+  <footer><strong style="color:#000000;font-weight:600">Tony Silva</strong><br>Office Leasing and Advisory Services<br>Avison Young</footer>
+</main>
+<script>
+  (function () {
+    try { setTimeout(function () { window.location.href = "mailto:antonio.silva@avisonyoung.com?subject=Coffee%3F"; }, 400); } catch (e) {}
+    var btn = document.getElementById('copy');
+    var addr = 'antonio.silva@avisonyoung.com';
+    btn.addEventListener('click', function () {
+      function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email address'; }, 2000); }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done, function () { btn.textContent = addr; });
+        } else { btn.textContent = addr; }
+      } catch (e) { btn.textContent = addr; }
+    });
+  })();
+</script>
+</body>
+</html>
